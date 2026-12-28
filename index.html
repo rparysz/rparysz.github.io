@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafal Parysz — Systems Programming</title>
+  <meta name="description" content="Systems-programming projects in C and C++ on Linux: a from-scratch memory allocator and a CPU-cache benchmark suite, with measured, assembly-level writeups.">
+  <style>
+    :root {
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --border: #e6e6e3;
+      --text: #1b1b1a;
+      --muted: #6b6b66;
+      --accent: #2f6f4f;
+      --tag-bg: #f0f0ed;
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16171a;
+        --surface: #1e2024;
+        --border: #2c2f35;
+        --text: #e9e9e6;
+        --muted: #9a9a93;
+        --accent: #6fd3a0;
+        --tag-bg: #2a2d33;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 88px 0 40px; }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lede { font-size: 1.12rem; color: var(--muted); margin: 0; max-width: 60ch; }
+    .lede strong { color: var(--text); font-weight: 600; }
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 44px 0 16px;
+    }
+    .cards { display: grid; gap: 18px; }
+    .card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 24px 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.22rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .card p { margin: 0 0 16px; color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.76rem;
+      background: var(--tag-bg);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .links { display: flex; gap: 18px; font-size: 0.9rem; }
+    .links span { color: var(--muted); }
+    .links b { color: var(--accent); font-weight: 600; }
+    .arrow { transition: transform .15s ease; display: inline-block; }
+    .card:hover .arrow { transform: translateX(3px); }
+    footer {
+      margin: 56px 0 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Rafal Parysz</h1>
+      <p class="lede">
+        I build systems software and measure it. My focus is
+        <strong>low-level performance and OS internals</strong> — small projects
+        in C and C++ on Linux, each one written up to say what the measurements
+        actually show, down to the assembly.
+      </p>
+    </header>
+
+    <main>
+      <div class="section-label">Projects</div>
+      <div class="cards">
+
+        <a class="card" href="https://rparysz.github.io/memory_internals/">
+          <h2>memory_internals</h2>
+          <p>
+            A <code>malloc</code>/<code>free</code> built from scratch in stages —
+            mmap baseline, coalescing free list, buddy, slab size classes,
+            thread-local caches — then a virtual-memory inspector that watches
+            pages fault in and get reclaimed, and a 2 MiB huge-page / TLB study.
+          </p>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Linux</span>
+            <span class="tag">allocators</span>
+            <span class="tag">virtual memory</span>
+            <span class="tag">huge pages / TLB</span>
+            <span class="tag">perf</span>
+          </div>
+          <div class="links">
+            <span>Read the writeups <b class="arrow">→</b></span>
+            <span>github.com/rparysz/memory_internals</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://rparysz.github.io/cache_benchmarks/">
+          <h2>cache_benchmarks</h2>
+          <p>
+            Microbenchmarks that map CPU cache behavior by sweeping working-set
+            sizes from 4 KB to 256 MB — sequential and strided scans, pointer
+            chasing, AoS vs SoA, false sharing, tiled matrix multiply, and
+            write bandwidth. Each result is a prediction, a measurement that
+            usually broke it, and the assembly-level reason why.
+          </p>
+          <div class="tags">
+            <span class="tag">C++</span>
+            <span class="tag">caches</span>
+            <span class="tag">bandwidth</span>
+            <span class="tag">SIMD / AVX2</span>
+            <span class="tag">false sharing</span>
+            <span class="tag">perf</span>
+          </div>
+          <div class="links">
+            <span>Read the writeups <b class="arrow">→</b></span>
+            <span>github.com/rparysz/cache_benchmarks</span>
+          </div>
+        </a>
+
+      </div>
+    </main>
+
+    <footer>
+      <span>Low-level systems programming in C and C++.</span>
+      <span><a href="https://github.com/rparysz">github.com/rparysz</a></span>
+    </footer>
+  </div>
+</body>
+</html>

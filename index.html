@@ -101,6 +101,9 @@
     .links b { color: var(--accent); font-weight: 600; }
     .links a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .links a:hover { text-decoration: underline; }
+    .card-linked { position: relative; }
+    .card-linked .stretched-link::after { content: ""; position: absolute; inset: 0; }
+    .links .demo-link { position: relative; z-index: 1; }
     .arrow { transition: transform .15s ease; display: inline-block; }
     .card:hover .arrow { transform: translateX(3px); }
     footer {
@@ -183,7 +186,7 @@
           </div>
         </a>
 
-        <div class="card">
+        <div class="card card-linked">
           <img class="card-icon" src="icons/fft_fpga.svg" alt="" aria-hidden="true" width="56" height="56">
           <h2>FFT_FPGA</h2>
           <p>
@@ -201,8 +204,8 @@
             <span class="tag">fixed-point</span>
           </div>
           <div class="links">
-            <a href="https://drive.google.com/file/d/1HjzQK4Sr3_fiEraIETzSRHTpMODAyzD7/view?usp=sharing">Watch the demo <b class="arrow">→</b></a>
-            <a href="https://github.com/rparysz/FFT_FPGA">View on GitHub <b class="arrow">→</b></a>
+            <a class="demo-link" href="https://drive.google.com/file/d/1HjzQK4Sr3_fiEraIETzSRHTpMODAyzD7/view?usp=sharing">Watch the demo <b class="arrow">→</b></a>
+            <a class="stretched-link" href="https://github.com/rparysz/FFT_FPGA">View on GitHub <b class="arrow">→</b></a>
           </div>
         </div>
 

@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rafal Parysz — Systems Programming</title>
   <meta name="description" content="Systems-programming projects in C and C++ on Linux: a from-scratch memory allocator and a CPU-cache benchmark suite, with measured, assembly-level writeups.">
+
+  <!-- Open Graph / link-preview card -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rparysz.github.io/">
+  <meta property="og:title" content="Rafal Parysz — Systems Programming">
+  <meta property="og:description" content="Small, measured systems projects in C and C++ on Linux — low-level performance and OS internals, written up down to the assembly.">
+  <meta property="og:image" content="https://rparysz.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rafal Parysz — Systems Programming">
+  <meta name="twitter:description" content="Small, measured systems projects in C and C++ on Linux — low-level performance and OS internals, written up down to the assembly.">
+  <meta name="twitter:image" content="https://rparysz.github.io/og.png">
+
   <style>
     :root {
       --bg: #fbfbfa;
@@ -38,7 +52,8 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 88px 0 40px; }
+    .hero-banner { display: block; width: 100%; height: auto; margin-top: 48px; }
+    header { padding: 40px 0; }
     h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.02em; }
     .lede { font-size: 1.12rem; color: var(--muted); margin: 0; max-width: 60ch; }
     .lede strong { color: var(--text); font-weight: 600; }
@@ -102,6 +117,8 @@
 </head>
 <body>
   <div class="wrap">
+    <img class="hero-banner" src="banner.svg" width="1200" height="360"
+         alt="A memory map of allocated and free blocks with an address ruler">
     <header>
       <h1>Rafal Parysz</h1>
       <p class="lede">
